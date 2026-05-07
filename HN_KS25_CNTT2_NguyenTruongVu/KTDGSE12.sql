@@ -80,10 +80,11 @@ CREATE VIEW ViewStudentCountByDept AS
 SELECT DeptName, COUNT(StudentId) TotalStudents
 FROM Student
 JOIN Department ON Department.DeptId = Student.DeptId
-GROUP BY DeptId
-HAVING MAX(TotalStudents) ;
+GROUP BY Department.DeptId;
 
-SELECT*
+SELECT *
 FROM ViewStudentCountByDept
+ORDER BY TotalStudents DESC
+LIMIT 1;
 
 
